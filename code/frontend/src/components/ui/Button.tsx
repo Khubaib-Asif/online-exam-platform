@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "danger" | "ghost" | "link" | undefined;
+  variant?: "primary" | "secondary" | "outline" | "danger" | "ghost" | "link" | "error" | "success" | "warning" | "info" | "neutral" | undefined;
   size?: "sm" | "md" | "lg" | undefined;
   isLoading?: boolean | undefined;
   icon?: React.ReactNode | undefined;
@@ -35,6 +35,16 @@ export const Button: React.FC<ButtonProps> = ({
       "bg-transparent hover:bg-slate-100/80 text-slate-700 border border-slate-300",
     danger:
       "bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-xs border border-transparent",
+    error:
+      "bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-xs border border-transparent",
+    success:
+      "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-xs border border-transparent",
+    warning:
+      "bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white shadow-xs border border-transparent",
+    info:
+      "bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white shadow-xs border border-transparent",
+    neutral:
+      "bg-slate-600 hover:bg-slate-700 active:bg-slate-800 text-white shadow-xs border border-transparent",
     ghost:
       "bg-transparent hover:bg-slate-100 text-slate-700 hover:text-slate-900",
     link:

@@ -5,7 +5,7 @@ import { Button } from "@components/ui/Button";
 import { CheckCircle2, XCircle, Loader2, ArrowRight } from "lucide-react";
 import { useVerifyEmailMutation } from "@/redux/services/authApi";
 import { useAppDispatch } from "@redux/hooks";
-import { setAuth } from "@/redux/slices/authSlice";
+import { setAuth, logout } from "@/redux/slices/authSlice";
 
 export const VerifyEmailScreen: React.FC = () => {
   const [searchParams] = useSearchParams();

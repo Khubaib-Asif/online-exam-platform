@@ -20,5 +20,11 @@
   },
   "overrides": {
     "deepmerge-ts": "^8.0.0"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true,
+    "prisma@7.10.1": true
   }
 }

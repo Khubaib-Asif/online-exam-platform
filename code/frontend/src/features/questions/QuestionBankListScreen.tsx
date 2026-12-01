@@ -55,7 +55,7 @@ export const QuestionBankListScreen: React.FC = () => {
     if (!bankName.trim()) return;
     try {
       const res = await createBankApi({ name: bankName, description: bankDesc }).unwrap();
-      setSelectedBankId(res.data?.id || res.id);
+      setSelectedBankId(res.id);
       setIsBankModalOpen(false);
       setBankName("");
       setBankDesc("");
@@ -92,8 +92,8 @@ export const QuestionBankListScreen: React.FC = () => {
     const matchesType =
       typeFilter === "ALL" ||
       q.type === typeFilter ||
-      (typeFilter === "SHORT" && (q.type === "SHORT" || q.type === "SHORT_ANSWER")) ||
-      (typeFilter === "LONG" && (q.type === "LONG" || q.type === "LONG_ANSWER"));
+      (typeFilter === "SHORT" && q.type === "SHORT") ||
+      (typeFilter === "LONG" && q.type === "LONG");
     return matchesSearch && matchesType;
   });
 
@@ -106,10 +106,8 @@ export const QuestionBankListScreen: React.FC = () => {
       case "TRUE_FALSE":
         return <Badge variant="success">True / False</Badge>;
       case "SHORT":
-      case "SHORT_ANSWER":
         return <Badge variant="outline">Short Answer</Badge>;
       case "LONG":
-      case "LONG_ANSWER":
         return <Badge variant="default">Long Answer</Badge>;
       default:
         return <Badge variant="outline">{type}</Badge>;
