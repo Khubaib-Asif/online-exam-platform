@@ -126,10 +126,12 @@ export class EmailService {
     static async sendEmailVerification(toEmail: string, verificationToken: string) {
         const verifyUrl = `${env.FRONTEND_URL}/verify-email?token=${verificationToken}`;
 
-        console.log(`\n======================================================`);
-        console.log(`✉️ [EMAIL VERIFICATION LINK] For: ${toEmail}`);
-        console.log(`🔗 Link: ${verifyUrl}`);
-        console.log(`======================================================\n`);
+        if (process.env.NODE_ENV === 'development') {
+            console.log(`\n======================================================`);
+            console.log(`✉️ [EMAIL VERIFICATION LINK] For: ${toEmail}`);
+            console.log(`🔗 Link: ${verifyUrl}`);
+            console.log(`======================================================\n`);
+        }
 
         try {
             const transporter = await this.getTransporter();

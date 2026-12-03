@@ -1,30 +1,31 @@
 {
-  "name": "online-exam-platform-root",
-  "private": true,
-  "version": "0.1.0",
-  "workspaces": [
-    "code/frontend",
-    "code/backend"
-  ],
-  "scripts": {
-    "lint": "npm run lint --workspace=code/frontend",
-    "typecheck": "npm run typecheck --workspace=code/frontend",
-    "test:unit": "echo 'No isolated unit tests yet, skipping...' && exit 0",
-    "test:integration": "npx vitest run code/frontend/integration-tests",
-    "build": "npm run build --workspace=code/frontend && npm run build --workspace=code/backend",
-    "dev:desktop": "npm --prefix code/desktop run dev",
-    "start:desktop": "npm --prefix code/desktop run start"
-  },
-  "dependencies": {
-    "ts-api-utils": "2.0.1"
-  },
-  "overrides": {
-    "deepmerge-ts": "^8.0.0"
-  },
-  "allowScripts": {
-    "@prisma/engines@7.10.1": true,
-    "esbuild@0.28.2": true,
-    "esbuild@0.25.12": true,
-    "prisma@7.10.1": true
-  }
+    "name": "online-exam-platform-root",
+    "private": true,
+    "version": "0.1.0",
+    "workspaces": [
+        "code/frontend",
+        "code/backend"
+    ],
+    "scripts": {
+        "lint": "npm run lint --workspace=code/frontend",
+        "typecheck": "npm run typecheck --workspace=code/frontend",
+        "test:unit": "echo 'No isolated unit tests yet, skipping...' && exit 0",
+        "test:integration": "npx vitest run code/frontend/integration-tests",
+        "build": "npm run build --workspace=code/frontend && npm run build --workspace=code/backend",
+        "dev:desktop": "npm --prefix code/desktop run dev",
+        "start:desktop": "npm --prefix code/desktop run start"
+    },
+    "dependencies": {
+        "ts-api-utils": "2.0.1"
+    },
+    "overrides": {
+        "deepmerge-ts": "^8.0.0",
+        "effect": "^3.22.1"
+    },
+    "allowScripts": {
+        "@prisma/engines@7.10.1": true,
+        "esbuild@0.28.2": true,
+        "esbuild@0.25.12": true,
+        "prisma@7.10.1": true
+    }
 }
