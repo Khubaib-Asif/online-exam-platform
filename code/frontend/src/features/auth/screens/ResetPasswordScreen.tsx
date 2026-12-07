@@ -34,7 +34,7 @@ export const ResetPasswordScreen: React.FC = () => {
         }
 
         setIsLoading(true);
-        resetPassword({ token: new URLSearchParams(window.location.search).get("token") || "", newPassword: formData.password })
+        resetPassword({ token: new URLSearchParams(window.location.search).get("token") || "", password: formData.password })
             .unwrap()
             .then(() => {
                 setIsLoading(false);

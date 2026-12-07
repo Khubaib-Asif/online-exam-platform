@@ -54,7 +54,6 @@ export const BootstrapScreen: React.FC = () => {
                     isEmailVerified: true,
                 },
                 accessToken: "",
-                refreshToken: "",
             }));
             navigate("/login");
         } catch (err: any) {

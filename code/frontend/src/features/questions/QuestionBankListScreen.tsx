@@ -38,59 +38,6 @@ export interface QuestionBankItem {
   updatedAt: string;
 }
 
-const mockQuestions: QuestionBankItem[] = [
-  {
-    id: "q-101",
-    version: 2,
-    type: "MCQ",
-    prompt: "In Paxos consensus, what is the minimum quorum size required for a cluster of N nodes?",
-    marks: 4,
-    tags: ["Distributed Systems", "Consensus"],
-    isArchived: false,
-    updatedAt: "Aug 02, 2026",
-  },
-  {
-    id: "q-102",
-    version: 1,
-    type: "MSQ",
-    prompt: "Select all properties guaranteed by linearizability in distributed storage systems.",
-    marks: 5,
-    tags: ["Consistency", "Storage"],
-    isArchived: false,
-    updatedAt: "Jul 28, 2026",
-  },
-  {
-    id: "q-103",
-    version: 3,
-    type: "TRUE_FALSE",
-    prompt: "True or False: Vector clocks establish a total ordering of events in distributed systems.",
-    marks: 2,
-    tags: ["Clocks", "Ordering"],
-    isArchived: false,
-    updatedAt: "Jul 20, 2026",
-  },
-  {
-    id: "q-104",
-    version: 1,
-    type: "SHORT",
-    prompt: "Explain the two-phase commit (2PC) protocol failure mode when the coordinator crashes.",
-    marks: 8,
-    tags: ["Transactions", "2PC"],
-    isArchived: false,
-    updatedAt: "Jun 15, 2026",
-  },
-  {
-    id: "q-105",
-    version: 2,
-    type: "LONG_ANSWER",
-    prompt: "Design a fault-tolerant distributed key-value store using Raft for leader election and log replication.",
-    marks: 15,
-    tags: ["System Design", "Raft"],
-    isArchived: false,
-    updatedAt: "May 30, 2026",
-  },
-];
-
 export const QuestionBankListScreen: React.FC = () => {
   const navigate = useNavigate();
   const { data: banksData, refetch: refetchBanks } = useGetQuestionBanksQuery();
@@ -108,7 +55,7 @@ export const QuestionBankListScreen: React.FC = () => {
     if (!bankName.trim()) return;
     try {
       const res = await createBankApi({ name: bankName, description: bankDesc }).unwrap();
-      setSelectedBankId(res.data?.id || res.id);
+      setSelectedBankId(res.id);
       setIsBankModalOpen(false);
       setBankName("");
       setBankDesc("");
@@ -145,8 +92,8 @@ export const QuestionBankListScreen: React.FC = () => {
     const matchesType =
       typeFilter === "ALL" ||
       q.type === typeFilter ||
-      (typeFilter === "SHORT" && (q.type === "SHORT" || q.type === "SHORT_ANSWER")) ||
-      (typeFilter === "LONG" && (q.type === "LONG" || q.type === "LONG_ANSWER"));
+      (typeFilter === "SHORT" && q.type === "SHORT") ||
+      (typeFilter === "LONG" && q.type === "LONG");
     return matchesSearch && matchesType;
   });
 
@@ -159,10 +106,8 @@ export const QuestionBankListScreen: React.FC = () => {
       case "TRUE_FALSE":
         return <Badge variant="success">True / False</Badge>;
       case "SHORT":
-      case "SHORT_ANSWER":
         return <Badge variant="outline">Short Answer</Badge>;
       case "LONG":
-      case "LONG_ANSWER":
         return <Badge variant="default">Long Answer</Badge>;
       default:
         return <Badge variant="outline">{type}</Badge>;
@@ -349,9 +294,6 @@ export const QuestionBankListScreen: React.FC = () => {
                     <TableCell className="max-w-md">
                       <div className="font-medium text-slate-900 line-clamp-2 text-xs">
                         {q.prompt}
-                      </div>
-                      <div className="text-[11px] text-slate-400 font-mono mt-0.5">
-                        ID: {q.id}
                       </div>
                     </TableCell>
                     <TableCell className="font-mono text-xs font-bold text-slate-800">

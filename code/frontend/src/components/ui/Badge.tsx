@@ -4,7 +4,7 @@ import { twMerge } from "tailwind-merge";
 
 export interface BadgeProps {
   children: React.ReactNode;
-  variant?: "success" | "warning" | "error" | "info" | "neutral" | "primary" | undefined;
+  variant?: "success" | "warning" | "error" | "info" | "neutral" | "primary" | "default" | "outline" | undefined;
   icon?: React.ReactNode | undefined;
   className?: string | undefined;
 }
@@ -22,6 +22,8 @@ export const Badge: React.FC<BadgeProps> = ({
     info: "bg-sky-50 text-sky-700 border-sky-200/80",
     neutral: "bg-slate-100 text-slate-700 border-slate-200",
     primary: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    default: "bg-slate-100 text-slate-700 border-slate-200",
+    outline: "bg-transparent text-slate-700 border-slate-300",
   };
 
   return (

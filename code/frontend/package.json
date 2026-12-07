@@ -5,15 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit --skipLibCheck || true && vite build",
+    "build": "tsc --noEmit --skipLibCheck && vite build",
     "lint": "eslint --config eslint.config.js .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
-
-
-
-
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
     "@tailwindcss/vite": "^4.3.3",
@@ -24,7 +20,7 @@
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.85.0",
     "react-redux": "^9.3.0",
-    "react-router-dom": "^7.18.2",
+    "react-router-dom": "^7.18.7",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.3"
   },
@@ -39,7 +35,7 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
     "ts-api-utils": "^2.0.1",
-    "typescript": "^5.5.0",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.24.0",
     "vite": "^6.0.0"
   }
